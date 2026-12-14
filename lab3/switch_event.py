@@ -15,5 +15,7 @@ def count_press():
 button.when_pressed = count_press
 
 print("Waiting for events. Press ctrl+c to exit.")
-pause()
-print("Done")
+try:
+    pause() # Run script and listen for button presses
+except KeyboardInterrupt:
+    pass
