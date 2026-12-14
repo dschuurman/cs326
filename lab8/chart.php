@@ -8,7 +8,7 @@
 <?PHP
 # Open local SQLite database
 try {
-   $db = new SQLite3('/home/pi/temperature.db');
+   $db = new SQLite3('/home/pi/lab8/temperature.db');
 }
 catch (Exception $exception) {
   echo '<p>There was an error connecting to the database!</p>';
