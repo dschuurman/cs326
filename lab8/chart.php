@@ -1,6 +1,6 @@
 <html>
 <head>
-   <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+   <script src="https://cdn.plot.ly/plotly-3.3.0.min.js" charset="utf-8"></script>
 </head>
 <body>
 <h2>Raspberry Pi Temperature Local Data</h2>
