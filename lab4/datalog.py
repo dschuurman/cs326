@@ -2,7 +2,7 @@
 # Program to continuously read A/D converter and log data
 
 import signal
-from datetime import datetime
+import time
 import busio
 import digitalio
 import board
@@ -25,10 +25,14 @@ chan = AnalogIn(mcp, MCP.P0)
 # Open a data logging file
 f = open(FILENAME,'w')
 
+# set start time
+start = time.monotonic()
+
 def handler(signum, frame):
     ''' Timer signal handler
     '''
-    time = datetime.now().time()
+    global start
+    time = time.monotonic() - start
     value = chan.value >> 6
     voltage = chan.voltage
     f.write(f'{time},{value},{voltage}\n')
