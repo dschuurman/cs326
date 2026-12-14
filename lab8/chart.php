@@ -20,7 +20,7 @@ var data = [{
    x: [
 <?PHP
      # Use PHP to query database and build JavaScript array
-     $query = 'SELECT * FROM temperaturedata';
+     $query = 'SELECT * FROM temperaturedata ORDER BY datetime';
      $result = $db->query($query) or die('Query failed');
      while ($row = $result->fetchArray()) {
         echo "    '" . $row['datetime'] . "',\n";
