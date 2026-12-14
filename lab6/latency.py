@@ -46,7 +46,7 @@ for count in range(COUNT):
 # Report measurements
 print("Histogram of latencies measured:")
 for x in range(len(histogram)):
-    print(f'{x+1},{histogram[x]}')
+    print(f'{x},{histogram[x]}')
 
 print(f'Average latency: {(sum_of_latencies/COUNT)/NANOSECS_PER_MICROSEC} microseconds')
 print(f'Maximum latency: {max_latency/NANOSECS_PER_MICROSEC} micro-seconds')
