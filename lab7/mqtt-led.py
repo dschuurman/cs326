@@ -27,7 +27,7 @@ PASSWORD = ''   # broker authentication password (if required)
 # Callback when a connection has been established with the MQTT broker
 def on_connect(client, userdata, flags, reason_code, properties):
     if reason_code == 0:
-            client.subscribe(TOPIC, qos=QOS)
+        client.subscribe(TOPIC, qos=QOS)
         print(f'Connected to {BROKER} successful and suscribed to {TOPIC}.')
     else:
         print(f'Connection to {BROKER} failed. Return code={reason_code}')
