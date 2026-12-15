@@ -2,26 +2,30 @@
    Blinking LED */
 
 #include <stdio.h>
-#include <pigpio.h>
 #include <unistd.h>
+#include <lgpio.h>
 
 #define LED 16
 #define DELAY 1
+#define CHIP 0          /* Open /dev/gpiochip0 */
 
-int main (int argc, char *argv[])
+int main(void)
 {
-   if (gpioInitialise()<0) return 1;
-
-   gpioSetMode(LED, PI_OUTPUT);
-   while (1)
-   {
-      gpioWrite(LED, PI_ON);
-      printf("LED ON\n");
-      sleep(DELAY);
-      gpioWrite(LED, PI_OFF);
-      printf("LED OFF\n");
-      sleep(DELAY);
+   int handle = lgGpiochipOpen(CHIP);
+   if (handle < 0) { 
+      printf("lgGpiochipOpen failed: %s\n", lguErrorText(handle));
+      return 1;
    }
-   gpioTerminate();
+   if (lgGpioClaimOutput(handle, 0, LED, 0) < 0) { 
+      printf("Claiming output pin failed\n");
+      return 1; 
+   }
+   
+   while (1) {
+      lgGpioWrite(handle, LED, 1); printf("LED ON \n"); sleep(DELAY);
+      lgGpioWrite(handle, LED, 0); printf("LED OFF\n"); sleep(DELAY);
+   }
+   lgGpioFree(handle, LED);
+   lgGpiochipClose(handle);
    return 0;
 }
