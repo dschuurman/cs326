@@ -4,7 +4,7 @@ import os
 import time
 
 # Constants
-PWM_CHIP = '/sys/class/pwm/pwmchip0'   # Hardware PWM controller
+PWM_CHIP = '/sys/class/pwm/pwmchip0'    # Hardware PWM controller
 PWM = PWM_CHIP + '/pwm0'                # PWM channel 0 is routed to BCM 18
 PERIOD_NS = 20_000_000                  # 20ms period (50Hz) in nanoseconds
 DELAY = 2
