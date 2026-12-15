@@ -24,7 +24,7 @@ cs = digitalio.DigitalInOut(board.D5)
 mcp = MCP.MCP3008(spi, cs)
 
 # create an analog input for CH0
-chan = AnalogIn(mcp, MCP.P0)
+chan = AnalogIn(mcp, A2D_CH0)
 
 # Open a data logging file
 f = open(FILENAME,'w')
