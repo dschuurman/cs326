@@ -42,6 +42,7 @@ for count in range(COUNT):
     pout.on()  # equivalent to HIGH
     time.sleep(0.01)
     pout.off()  # equivalent to LOW
+    time.sleep(0.01)
 
 # Report measurements
 print("Histogram of latencies measured:")
