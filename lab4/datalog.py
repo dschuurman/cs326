@@ -32,10 +32,10 @@ def handler(signum, frame):
     ''' Timer signal handler
     '''
     global start
-    time = time.monotonic() - start
+    delta_time = time.monotonic() - start
     value = chan.value >> 6
     voltage = chan.voltage
-    f.write(f'{time},{value},{voltage}\n')
+    f.write(f'{delta_time},{value},{voltage}\n')
 
 # Setup interval timer signal every sample time
 signal.signal(signal.SIGALRM, handler)
