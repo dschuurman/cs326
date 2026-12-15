@@ -1,3 +1,5 @@
+# CS326 Lab 5
+# Servo using a hardware PWM
 import os
 import time
 
