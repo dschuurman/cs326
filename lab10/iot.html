@@ -7,22 +7,30 @@
 <h2>CS326 Lab: Raspberry Pi Web-of-Things</h2>
 
 <script>
-// Create MQTT client using websockets
-client = new Paho.MQTT.Client(host='hostname', 8083, clientId='jcalvin');
+// Settings: set these for your broker and your own username
+var broker = 'hostname';
+var username = 'username';
+var password = 'password';
+var phoneTopic = 'jcalvin/phone';
+var ledTopic = 'jcalvin/LED';
+
+// Create MQTT client using websockets (port 8083).
+// Each client needs a unique ID, so add a random number to the end.
+client = new Paho.MQTT.Client(broker, 8083, 'jcalvin-' + Math.floor(Math.random() * 100000));
 
 // set callback handlers
 client.onConnectionLost = onConnectionLost;
 client.onMessageArrived = onMessageArrived;
 
 // connect the to the MQTT broker over websockets
-var options = {useSSL:true, userName:'username', password:'password', keepAliveInterval:60, onSuccess:onConnect, onFailure:onFail};
+var options = {useSSL:true, userName:username, password:password, keepAliveInterval:60, onSuccess:onConnect, onFailure:onFail};
 client.connect(options);
 
 // Called when the client connects
 function onConnect() {
-   // Once connection has been made, subscribe to motion topic
+   // Once connection has been made, subscribe to the phone detector topic
    console.log("Connected!");
-   client.subscribe("jcalvin/tag");
+   client.subscribe(phoneTopic);
 }
 
 function onFail(context) {
@@ -42,8 +50,8 @@ function onMessageArrived(message) {
    console.log("Message: " + message.payloadString);
    console.log("Topic:   " + message.destinationName);
    console.log("QoS:     " + message.qos);
-   if (message.destinationName == 'jcalvin/tag') {
-      document.getElementById("tag").innerHTML=message.payloadString;
+   if (message.destinationName == phoneTopic) {
+      document.getElementById("phone").innerHTML=message.payloadString;
       }
    }
 
@@ -51,18 +59,18 @@ function onMessageArrived(message) {
 function setLED(state) {
    console.log("Publish LED = " + state);
    var message = new Paho.MQTT.Message(state);
-   message.destinationName = 'jcalvin/LED';
+   message.destinationName = ledTopic;
    message.qos = 0;
    client.send(message);
 }
 </script>
 
-LED Controller: 
-<input type="button" value="LED On" onclick="setLED('1');"> 
-<input type="button" value="LED Off" onclick="setLED('0');"> 
+LED Controller:
+<input type="button" value="LED On" onclick="setLED('1');">
+<input type="button" value="LED Off" onclick="setLED('0');">
 <hr>
-Raspberry Pi AprilTag detector: 
-<span id="tag"></span>.
+Raspberry Pi cell phone detector:
+<span id="phone">waiting for data...</span>
 
 </body>
 </html>
