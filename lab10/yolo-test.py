@@ -22,6 +22,7 @@ for number, name in model.names.items():
     print(number, name)
 
 # Run inference on a sample image (downloaded from the web)
+print("Testing inference on the image https://ultralytics.com/images/bus.jpg")
 results = model("https://ultralytics.com/images/bus.jpg")
 result = results[0]
 
