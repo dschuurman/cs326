@@ -16,6 +16,11 @@ if not os.path.exists(MODEL):
 # Load the NCNN model
 model = YOLO(MODEL, task="detect")
 
+# List every object the model can recognize
+print("The YOLO26 model can recognize the following objects:")
+for number, name in model.names.items():
+    print(number, name)
+
 # Run inference on a sample image (downloaded from the web)
 results = model("https://ultralytics.com/images/bus.jpg")
 result = results[0]
