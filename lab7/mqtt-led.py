@@ -17,7 +17,7 @@ led = LED(16)
 BROKER = ''
 
 # Indicates whether broker requires authentication.
-# Set to True for authenticaion, set to False for anonymous brokers
+# Set to True for authentication, set to False for anonymous brokers
 BROKER_AUTHENTICATION = True
 
 # Note: these constants must be set if broker requires authentication
@@ -28,7 +28,7 @@ PASSWORD = ''   # broker authentication password (if required)
 def on_connect(client, userdata, flags, reason_code, properties):
     if reason_code == 0:
         client.subscribe(TOPIC, qos=QOS)
-        print(f'Connected to {BROKER} successful and suscribed to {TOPIC}.')
+        print(f'Connected to {BROKER} successful and subscribed to {TOPIC}.')
     else:
         print(f'Connection to {BROKER} failed. Return code={reason_code}')
 
