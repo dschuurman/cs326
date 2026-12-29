@@ -1,6 +1,6 @@
 <html>
 <head>
-   <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+   <script src="https://cdn.plot.ly/plotly-3.3.0.min.js"></script>
 </head>
 <body>
 <h2>Raspberry Pi Temperature Cloud Data</h2>
@@ -42,8 +42,8 @@ var data = [{
 }];
 
 var layout = {
-    xaxis: { title: 'Date and time' },
-    yaxis: { title: 'Temperature (degrees C)' }
+   xaxis: { title: { text: 'Date and time' } },
+   yaxis: { title: { text: 'Temperature (degrees C)' } }
 };
 
 Plotly.newPlot('chart_div', data, layout );
