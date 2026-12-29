@@ -9,8 +9,6 @@
 <script>
 // Settings: set these for your broker and your own username
 var broker = 'hostname';
-var username = 'username';
-var password = 'password';
 var phoneTopic = 'jcalvin/phone';
 var ledTopic = 'jcalvin/LED';
 
@@ -23,7 +21,7 @@ client.onConnectionLost = onConnectionLost;
 client.onMessageArrived = onMessageArrived;
 
 // connect the to the MQTT broker over websockets
-var options = {useSSL:true, userName:username, password:password, keepAliveInterval:60, onSuccess:onConnect, onFailure:onFail};
+var options = {keepAliveInterval:60, onSuccess:onConnect, onFailure:onFail};
 client.connect(options);
 
 // Called when the client connects
