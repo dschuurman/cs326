@@ -22,7 +22,7 @@ var data = [{
    x: [
 <?PHP
    # Use PHP to query database and build JavaScript array
-   $query = 'SELECT * FROM temperaturedata';
+   $query = 'SELECT * FROM temperaturedata ORDER BY datetime';
    $result = pg_query($con,$query) or die('Query failed');
    $array = pg_fetch_all($result);
    foreach ($array as $row) {
