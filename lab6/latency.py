@@ -30,6 +30,8 @@ def input_callback():
     latency_in_microseconds = int(latency/NANOSECS_PER_MICROSEC)
     if latency_in_microseconds < HISTOGRAM_SIZE:
         histogram[latency_in_microseconds] += 1
+    else:
+        histogram[HISTOGRAM_SIZE-1] += 1       # Place all latencies beyond 1000us in last bin
     
     sum_of_latencies += latency
 
