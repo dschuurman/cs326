@@ -19,6 +19,6 @@ while True:
       LED.value = duty_cycle / 100
       print(f'Duty cycle = {duty_cycle}%')
    except ValueError:
-      print('Error: enter a number from 1 to 100.\n')
+      print('Error: enter a number from 0 to 100.\n')
 
 print('Done.')
